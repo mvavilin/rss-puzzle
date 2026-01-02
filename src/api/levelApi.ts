@@ -23,6 +23,7 @@ export interface Round {
 
 export interface LevelResponse {
   rounds: Round[];
+  roundsCount: number;
 }
 
 const levelStorageKey = 'currentLevel';
@@ -65,7 +66,7 @@ export const loadLevelData = async (level: number): Promise<LevelResponse> => {
   return data;
 };
 
-export const loadCurrentRound = async (): Promise<Round> => {
+export const loadCurrentRound = async (): Promise<{ round: Round; roundsCount: number }> => {
   const levelNumber = getCurrentLevelNumber();
   const roundNumber = getCurrentRoundNumber();
   const levelData = await loadLevelData(levelNumber);
@@ -73,7 +74,7 @@ export const loadCurrentRound = async (): Promise<Round> => {
   if (!round) {
     throw new Error(`Round ${roundNumber} not found in level ${levelNumber}`);
   }
-  return round;
+  return { round, roundsCount: levelData.rounds.length };
 };
 
 export const getLevelFromRound = (round: Round): number => {
