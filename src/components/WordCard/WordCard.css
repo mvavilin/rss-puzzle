@@ -1,0 +1,33 @@
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  padding: 5px;
+  background-color: #357edd;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.card:hover {
+  background-color: #2a65b0;
+}
+
+.card-text {
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .card-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .card-text {
+    font-size: 8px;
+  }
+}

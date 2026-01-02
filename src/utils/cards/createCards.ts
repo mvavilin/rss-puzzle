@@ -1,8 +1,9 @@
-import * as El from '../dom/index.ts';
+import BaseComponent from '../dom/BaseElement.ts';
+import WordCard from '../../components/WordCard/WordCard.ts';
 
-const createCards = (sentence: string) => {
+const createCards = (sentence: string): BaseComponent<'div'>[] => {
   const words = sentence.split(' ');
-  return words.map((word) => El.div({ className: 'card', text: word }));
+  return words.map((word) => WordCard(word));
 };
 
 export default createCards;
