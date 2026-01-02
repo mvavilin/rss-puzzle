@@ -1,0 +1,20 @@
+.submit-btn {
+  width: 100%;
+  background: #1e3a8a;
+  color: white;
+  opacity: 1;
+  transition:
+    opacity 0.25s,
+    background-color 0.25s;
+  border: 1px solid transparent;
+}
+
+.submit-btn:hover {
+  background: #1e40af;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #1e3a8a;
+}

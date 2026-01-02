@@ -1,0 +1,25 @@
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.error {
+  border: 2px solid orange;
+}
+
+.error-message {
+  color: orange;
+  font-size: 12px;
+  margin-top: 4px;
+}
