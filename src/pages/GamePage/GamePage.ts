@@ -18,7 +18,7 @@ const GamePage = () => {
       const cards = createCards(sentence);
       const shuffledCards = shuffleCards(cards);
       shuffledCards.forEach((card) => {
-        moveCardOnClick(card, resultContainer);
+        moveCardOnClick(card, sourceContainer, resultContainer);
         sourceContainer.append(card);
       });
       page.append(El.h1({ text: round.levelData.name }));
