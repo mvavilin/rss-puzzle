@@ -1,6 +1,12 @@
 import './GameBoard.css';
 import * as El from '../../../utils/dom/index.ts';
-import { attachCardClick, createShuffledCards, setCardWidth, animateMove } from '../../WordCard/CardUtils.ts';
+import {
+  attachCardClick,
+  createShuffledCards,
+  setCardWidth,
+  attachDragAndDrop,
+  attachCntrDragAndDrop,
+} from '../../WordCard/CardUtils.ts';
 import { attachAuto, attachCheck } from '../GameControls/GameControls.ts';
 
 const GameBoard = () => {
@@ -13,11 +19,15 @@ const GameBoard = () => {
     const tgtCntr = El.div({ className: 'cards-target' });
     resCntr.append(tgtCntr);
     const cards = createShuffledCards(sentence);
+    attachCntrDragAndDrop(srcCntr.node, tgtCntr.node, sentence);
+
     cards.forEach((card) => {
       srcCntr.append(card);
       setCardWidth(card, srcCntr.node, sentence);
-      attachCardClick(sentence, card, srcCntr.node, tgtCntr.node, animateMove);
+      attachCardClick(sentence, card, srcCntr.node, tgtCntr.node);
+      attachDragAndDrop(card.node);
     });
+
     attachCheck(sentence, tgtCntr.node);
     attachAuto(sentence, tgtCntr.node, srcCntr.node);
   };

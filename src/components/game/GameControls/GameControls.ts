@@ -10,7 +10,7 @@ import {
   getLvlNum,
   setLvlNum,
 } from '../../../api/levelApi.ts';
-import { animateMove, allMoved } from '../../WordCard/CardUtils.ts';
+import { animateMove, areAllWordsMoved } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
 
 export const btnCheck = DOM.button({ className: 'btn-check', text: 'Check', disabled: true });
@@ -24,7 +24,7 @@ let onAuto: (() => void) | null = null;
 export const attachCheck = (sen: string, tgt: HTMLDivElement) => {
   if (onCheck) btnCheck.off('click', onCheck);
   onCheck = () => {
-    if (!allMoved(sen, tgt)) {
+    if (!areAllWordsMoved(sen, tgt)) {
       btnCheck.node.disabled = true;
       return;
     }
