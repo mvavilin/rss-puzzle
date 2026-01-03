@@ -29,9 +29,11 @@ export default class BaseElement<Tag extends keyof HTMLElementTagNameMap> implem
     children.forEach((child) => this.append(child));
   }
 
-  append(child: UIElement): void {
-    this.#children.push(child);
-    this.#node.append(child.node);
+  append(...child: UIElement[]): void {
+    child.forEach((c) => {
+      this.#children.push(c);
+      this.#node.append(c.node);
+    });
   }
 
   get node(): HTMLElementTagNameMap[Tag] {

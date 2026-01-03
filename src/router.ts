@@ -24,12 +24,12 @@ type Route = {
 };
 
 export const routes: Route[] = [
-  { path: RoutePath.LOGIN, component: LoginPage },
-  { path: RoutePath.START, component: StartPage, protected: true },
-  { path: RoutePath.LEVELS, component: LevelPage, protected: true },
-  { path: RoutePath.GAME, component: GamePage, protected: true },
-  { path: RoutePath.STATISTICS, component: StatsPage, protected: true },
-  { path: RoutePath.ROUND_COMPLETE, component: RoundComplete, protected: true },
+  { path: RoutePath.LOGIN, component: () => LoginPage() },
+  { path: RoutePath.START, component: () => StartPage(), protected: true },
+  { path: RoutePath.LEVELS, component: () => LevelPage(), protected: true },
+  { path: RoutePath.GAME, component: () => GamePage(), protected: true },
+  { path: RoutePath.STATISTICS, component: () => StatsPage(), protected: true },
+  { path: RoutePath.ROUND_COMPLETE, component: () => RoundComplete(), protected: true },
 ];
 
 export const router = (): void => {

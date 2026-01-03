@@ -1,31 +1,27 @@
 import './GameBoard.css';
 import * as El from '../../../utils/dom/index.ts';
-import createCards from '../../../utils/cards/createCards.ts';
-import applyCardSizes from '../../../utils/cards/applyCardSizes.ts';
-import shuffleCards from '../../../utils/cards/shuffleCards.ts';
-import moveCardOnClick from '../../../utils/cards/moveCard.ts';
+import { attachCardClick, createShuffledCards, setCardWidth, animateMove } from '../../WordCard/CardUtils.ts';
+import { attachCheckHandler } from '../GameControls/GameControls.ts';
 
 const GameBoard = () => {
-  const gameBoard = El.div({ className: 'game-board' });
-  const resultContainer = El.div({ className: 'cards-result' });
-  const sourceContainer = El.div({ className: 'cards-source' });
+  const board = El.div({ className: 'game-board' });
+  const resCntr = El.div({ className: 'cards-result' });
+  const srcCntr = El.div({ className: 'cards-source' });
+  board.append(resCntr, srcCntr);
 
-  gameBoard.append(resultContainer);
-  gameBoard.append(sourceContainer);
-
-  const loadCards = (sentence: string, setEnabled: (enabled: boolean) => void) => {
-    const targetContainer = El.div({ className: 'cards-target' });
-    resultContainer.append(targetContainer);
-    const cards = createCards(sentence);
-    const shuffledCards = shuffleCards(cards);
-    shuffledCards.forEach((card) => {
-      moveCardOnClick(sentence, card, sourceContainer, targetContainer, setEnabled);
-      sourceContainer.append(card);
+  const loadCards = (sentence: string) => {
+    const tgtCntr = El.div({ className: 'cards-target' });
+    resCntr.append(tgtCntr);
+    const cards = createShuffledCards(sentence);
+    cards.forEach((card) => {
+      srcCntr.append(card);
+      setCardWidth(card, srcCntr.node, sentence);
+      attachCardClick(sentence, card, srcCntr.node, tgtCntr.node, animateMove);
     });
-    applyCardSizes(sentence, cards, sourceContainer);
+    attachCheckHandler(sentence, tgtCntr.node);
   };
 
-  return { gameBoard, loadCards };
+  return { gameBoard: board, loadCards };
 };
 
 export default GameBoard;

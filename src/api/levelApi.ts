@@ -1,5 +1,3 @@
-const baseUrl = 'https://raw.githubusercontent.com/rolling-scopes-school/rss-puzzle-data/main/data';
-
 export interface Word {
   id: number;
   word: string;
@@ -8,7 +6,6 @@ export interface Word {
   textExampleTranslate: string;
   audioExample: string;
 }
-
 export interface Round {
   levelData: {
     id: string;
@@ -20,78 +17,72 @@ export interface Round {
   };
   words: Word[];
 }
-
-export interface LevelResponse {
+export interface Level {
   rounds: Round[];
   roundsCount: number;
 }
 
-const levelStorageKey = 'currentLevel';
-const roundStorageKey = 'currentRound';
-const sentenceStorageKey = 'currentSentence';
+const baseUrl = 'https://raw.githubusercontent.com/rolling-scopes-school/rss-puzzle-data/main/data';
+const lvlKey = 'currentLevel';
+const rndKey = 'currentRound';
+const senKey = 'currentSentence';
+const lvlCacheKey = 'currentLevelData';
 
-export const getCurrentLevelNumber = (): number => {
-  const level = localStorage.getItem(levelStorageKey);
-  return level ? Number(level) : 1;
-};
-
-export const setCurrentLevelNumber = (level: number): void => {
-  localStorage.setItem(levelStorageKey, String(level));
-};
-
-export const getCurrentRoundNumber = (): number => {
-  const round = localStorage.getItem(roundStorageKey);
-  return round ? Number(round) : 1;
-};
-
-export const setCurrentRoundNumber = (round: number): void => {
-  localStorage.setItem(roundStorageKey, String(round));
-};
-
-export const getCurrentSentenceNumber = (): number => {
-  const sentence = localStorage.getItem(sentenceStorageKey);
-  return sentence ? Number(sentence) : 1;
-};
-
-export const setCurrentSentenceNumber = (sentence: number): void => {
-  localStorage.setItem(sentenceStorageKey, String(sentence));
-};
-
-export const loadLevelData = async (level: number): Promise<LevelResponse> => {
-  const response = await fetch(`${baseUrl}/wordCollectionLevel${level}.json`);
-  if (!response.ok) {
-    throw new Error(`Failed to load puzzle data for level ${level}`);
+let lvlCache: Level | null = null;
+(() => {
+  const cached = localStorage.getItem(lvlCacheKey);
+  if (cached) {
+    try {
+      lvlCache = JSON.parse(cached);
+    } catch {
+      throw new Error('Invalid level cache');
+    }
   }
-  const data: LevelResponse = await response.json();
+})();
+
+export const getLvlNum = (): number => Number(localStorage.getItem(lvlKey) || 1);
+export const getRndNum = (): number => Number(localStorage.getItem(rndKey) || 1);
+export const setRndNum = (num: number) => localStorage.setItem(rndKey, String(num));
+export const getSenNum = (): number => Number(localStorage.getItem(senKey) || 1);
+export const setSenNum = (num: number) => localStorage.setItem(senKey, String(num));
+
+export const loadLvlCur = async (): Promise<Level> => {
+  if (lvlCache) return lvlCache;
+  const lvlNum = getLvlNum();
+  const res = await fetch(`${baseUrl}/wordCollectionLevel${lvlNum}.json`);
+  if (!res.ok) throw new Error('Failed to fetch level');
+  const data: Level = await res.json();
+  localStorage.setItem(lvlCacheKey, JSON.stringify(data));
+  lvlCache = data;
   return data;
 };
 
-export const loadCurrentRound = async (): Promise<{ round: Round; roundsCount: number }> => {
-  const levelNumber = getCurrentLevelNumber();
-  const roundNumber = getCurrentRoundNumber();
-  const levelData = await loadLevelData(levelNumber);
-  const round = levelData.rounds[roundNumber - 1];
-  if (!round) {
-    throw new Error(`Round ${roundNumber} not found in level ${levelNumber}`);
+export const setLvlNum = async (num: number) => {
+  localStorage.setItem(lvlKey, String(num));
+  lvlCache = null;
+  try {
+    await loadLvlCur();
+  } catch {
+    throw new Error('Cannot load level');
   }
-  return { round, roundsCount: levelData.rounds.length };
 };
 
-export const getLevelFromRound = (round: Round): number => {
-  const idParts = round.levelData.id.split('_');
-  return Number(idParts[0]);
+export const getRndCur = (): Round => {
+  if (!lvlCache) throw new Error('Level not loaded');
+  const rndNum = getRndNum();
+  const rnd = lvlCache.rounds[rndNum - 1];
+  if (!rnd) throw new Error('Round not found');
+  return rnd;
 };
 
-export const getCurrentSentenceText = (round: Round): string => {
-  const index = getCurrentSentenceNumber() - 1;
-  const sentence = round.words[index]?.textExample;
-  if (!sentence) {
-    setCurrentSentenceNumber(1);
-    const first = round.words[0];
-    if (!first) {
-      throw new Error('Round contains no words');
-    }
-    return first.textExample;
+export const getSenCur = (): string => {
+  const rnd = getRndCur();
+  const idx = getSenNum() - 1;
+  const sen = rnd.words[idx]?.textExample;
+  if (!sen) {
+    setSenNum(1);
+    if (!rnd.words[0]) throw new Error('Round empty');
+    return rnd.words[0].textExample;
   }
-  return sentence;
+  return sen;
 };
