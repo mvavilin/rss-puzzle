@@ -56,8 +56,11 @@ export const attachCardClick = (
       [...tgt.children, ...src.children].forEach((c) => {
         c.classList.remove('correct', 'wrong');
       });
+      if (btnContinue.node.parentElement) btnContinue.node.parentElement.replaceChild(btnCheck.node, btnContinue.node);
     } else if (isSenCorrect(sen, tgt)) {
+      if (btnCheck.node.parentElement) btnCheck.node.parentElement.replaceChild(btnContinue.node, btnCheck.node);
       btnContinue.node.disabled = false;
-    }
+    } else if (btnContinue.node.parentElement)
+      btnContinue.node.parentElement.replaceChild(btnCheck.node, btnContinue.node);
   });
 };

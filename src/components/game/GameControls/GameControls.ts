@@ -15,8 +15,14 @@ import { allMoved } from '../../WordCard/CardUtils.ts';
 export const btnCheck = El.button({ className: 'btn-check', text: 'Check', disabled: true });
 export const btnContinue = El.button({ className: 'btn-continue', text: 'Continue', disabled: true });
 
+let checkClickHandler: () => void;
+let continueClickHandler: (() => Promise<void>) | null = null;
+
 export const attachCheckHandler = (sentence: string, tgtCntr: HTMLDivElement) => {
-  btnCheck.on('click', () => {
+  if (checkClickHandler) {
+    btnCheck.off('click', checkClickHandler);
+  }
+  checkClickHandler = () => {
     if (!allMoved(sentence, tgtCntr)) {
       btnCheck.node.disabled = true;
       return;
@@ -26,10 +32,15 @@ export const attachCheckHandler = (sentence: string, tgtCntr: HTMLDivElement) =>
       card.classList.remove('correct', 'wrong');
       card.classList.add(card.textContent?.trim() === correctWords[i] ? 'correct' : 'wrong');
     });
-  });
+  };
+  btnCheck.on('click', checkClickHandler);
 };
 export const attachContinueHandler = (updateGameState: () => Promise<void>) => {
-  btnContinue.on('click', async () => {
+  if (continueClickHandler) {
+    btnContinue.off('click', continueClickHandler);
+  }
+  continueClickHandler = async () => {
+    btnCheck.node.disabled = true;
     btnContinue.node.disabled = true;
     try {
       const rnd = getRndCur();
@@ -37,6 +48,7 @@ export const attachContinueHandler = (updateGameState: () => Promise<void>) => {
       const rounds = lvl.roundsCount;
       const levels = 6;
       const senNum = getSenNum();
+
       if (senNum < rnd.words.length) {
         setSenNum(senNum + 1);
         await updateGameState();
@@ -61,9 +73,10 @@ export const attachContinueHandler = (updateGameState: () => Promise<void>) => {
     } catch {
       document.querySelector('.game')!.textContent = 'Error loading data';
     }
-  });
+  };
+  btnContinue.on('click', continueClickHandler);
 };
 
-const GameControls = () => El.div({ className: 'game-controls' }, btnContinue, btnCheck);
+const GameControls = () => El.div({ className: 'game-controls' }, btnCheck);
 
 export default GameControls;
