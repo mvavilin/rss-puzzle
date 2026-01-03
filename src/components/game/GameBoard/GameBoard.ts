@@ -1,7 +1,7 @@
 import './GameBoard.css';
 import * as El from '../../../utils/dom/index.ts';
 import { attachCardClick, createShuffledCards, setCardWidth, animateMove } from '../../WordCard/CardUtils.ts';
-import { attachCheckHandler } from '../GameControls/GameControls.ts';
+import { attachAuto, attachCheck } from '../GameControls/GameControls.ts';
 
 const GameBoard = () => {
   const board = El.div({ className: 'game-board' });
@@ -18,10 +18,11 @@ const GameBoard = () => {
       setCardWidth(card, srcCntr.node, sentence);
       attachCardClick(sentence, card, srcCntr.node, tgtCntr.node, animateMove);
     });
-    attachCheckHandler(sentence, tgtCntr.node);
+    attachCheck(sentence, tgtCntr.node);
+    attachAuto(sentence, tgtCntr.node, srcCntr.node);
   };
 
-  return { gameBoard: board, loadCards };
+  return { gameBoard: board, resCntr, loadCards };
 };
 
 export default GameBoard;

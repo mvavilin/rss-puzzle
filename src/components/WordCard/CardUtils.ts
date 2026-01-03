@@ -1,6 +1,6 @@
 import WordCard from './WordCard.ts';
 import type BaseComponent from '../../utils/dom/BaseElement.ts';
-import { btnCheck, btnContinue } from '../game/GameControls/GameControls.ts';
+import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
 
 export const allMoved = (sen: string, tgt: HTMLDivElement) => tgt.children.length === sen.split(' ').length;
 
@@ -12,18 +12,18 @@ const isSenCorrect = (sen: string, tgt: HTMLDivElement) => {
   return curSen === sen;
 };
 
-export const animateMove = (item: BaseComponent<'div'>, cntr: HTMLDivElement) => {
-  const itemNode = item.node;
-  const rectStart = itemNode.getBoundingClientRect();
-  cntr.append(itemNode);
-  const rectEnd = itemNode.getBoundingClientRect();
+export const animateMove = (item: HTMLDivElement, cntr: HTMLDivElement) => {
+  const element = item;
+  const rectStart = item.getBoundingClientRect();
+  cntr.append(element);
+  const rectEnd = item.getBoundingClientRect();
   const offsetX = rectStart.left - rectEnd.left;
   const offsetY = rectStart.top - rectEnd.top;
-  itemNode.style.transition = 'none';
-  itemNode.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  element.style.transition = 'none';
+  element.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
   requestAnimationFrame(() => {
-    itemNode.style.transition = 'transform 0.3s ease';
-    itemNode.style.transform = 'translate(0, 0)';
+    element.style.transition = 'transform 0.5s ease';
+    element.style.transform = 'translate(0, 0)';
   });
 };
 
@@ -44,23 +44,22 @@ export const attachCardClick = (
   card: BaseComponent<'div'>,
   src: HTMLDivElement,
   tgt: HTMLDivElement,
-  moveFn: (item: BaseComponent<'div'>, cntr: HTMLDivElement) => void,
+  moveFn: (item: HTMLDivElement, cntr: HTMLDivElement) => void,
 ) => {
   card.on('click', () => {
     const parent = card.node.parentElement;
-    if (parent === src) moveFn(card, tgt);
-    else if (parent === tgt) moveFn(card, src);
+    if (parent === src) moveFn(card.node, tgt);
+    else if (parent === tgt) moveFn(card.node, src);
     const allMovedNow = allMoved(sen, tgt);
     btnCheck.node.disabled = !allMovedNow;
     if (!allMovedNow) {
       [...tgt.children, ...src.children].forEach((c) => {
         c.classList.remove('correct', 'wrong');
       });
-      if (btnContinue.node.parentElement) btnContinue.node.parentElement.replaceChild(btnCheck.node, btnContinue.node);
+      if (btnCont.node.parentElement) btnCont.node.parentElement.replaceChild(btnCheck.node, btnCont.node);
     } else if (isSenCorrect(sen, tgt)) {
-      if (btnCheck.node.parentElement) btnCheck.node.parentElement.replaceChild(btnContinue.node, btnCheck.node);
-      btnContinue.node.disabled = false;
-    } else if (btnContinue.node.parentElement)
-      btnContinue.node.parentElement.replaceChild(btnCheck.node, btnContinue.node);
+      if (btnCheck.node.parentElement) btnCheck.node.parentElement.replaceChild(btnCont.node, btnCheck.node);
+      btnCont.node.disabled = false;
+    } else if (btnCont.node.parentElement) btnCont.node.parentElement.replaceChild(btnCheck.node, btnCont.node);
   });
 };
