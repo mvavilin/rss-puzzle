@@ -1,5 +1,5 @@
 import './GameControls.css';
-import * as DOM from '../../../utils/dom/index.ts';
+import * as El from '../../../utils/dom/index.ts';
 import {
   loadLvlCur,
   getRndCur,
@@ -10,13 +10,14 @@ import {
   getLvlNum,
   setLvlNum,
 } from '../../../api/levelApi.ts';
-import { animateMove, areAllWordsMoved } from '../../WordCard/CardUtils.ts';
+import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
 import { updTrHint } from '../../HintPanel/TglTrBtn/TglTrBtn.ts';
+import { updAudioHint } from '../../HintPanel/TglAudioBtn/TglAudioBtn.ts';
 
-export const btnCheck = DOM.button({ className: 'btn-check', text: 'Check', disabled: true });
-export const btnCont = DOM.button({ className: 'btn-continue', text: 'Continue', disabled: true });
-export const btnAuto = DOM.button({ className: 'btn-auto-complete', text: 'Auto-Complete' });
+export const btnCheck = El.button({ className: 'btn-check', text: 'Check', disabled: true });
+export const btnCont = El.button({ className: 'btn-continue', text: 'Continue', disabled: true });
+export const btnAuto = El.button({ className: 'btn-auto-complete', text: 'Auto-Complete' });
 
 let onCheck: () => void;
 let onCont: (() => Promise<void>) | null = null;
@@ -52,6 +53,7 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
       if (senNum < rnd.words.length) {
         setSenNum(senNum + 1);
         await updateGame();
+        updAudioHint();
         updTrHint();
         return;
       }
@@ -61,6 +63,7 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
         setSenNum(1);
         setRndNum(rndNum + 1);
         await updateGame();
+        updAudioHint();
         updTrHint();
         return;
       }
@@ -70,6 +73,7 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
         setRndNum(1);
         setLvlNum(lvlNum + 1);
         await updateGame();
+        updAudioHint();
         updTrHint();
         return;
       }
@@ -90,15 +94,11 @@ export const attachAuto = (sen: string, tgt: HTMLDivElement, src: HTMLDivElement
       const card = [...src.children, ...tgt.children].find((c) => c.textContent?.trim() === w);
       if (card instanceof HTMLDivElement) animateMove(card, tgt);
     });
-    [...tgt.children].forEach((c) => c.classList.remove('correct', 'wrong'));
-    btnCont.node.disabled = false;
-    if (!btnCont.node.parentElement) {
-      btnCheck.node.parentElement?.replaceChild(btnCont.node, btnCheck.node);
-      btnCont.node.disabled = false;
-    }
+    updBtns(sen, src, tgt);
   };
   btnAuto.on('click', onAuto);
 };
 
-const GameControls = () => DOM.div({ className: 'game-controls' }, btnAuto, btnCheck);
+const GameControls = () => El.div({ className: 'game-controls' }, btnAuto, btnCheck);
+
 export default GameControls;

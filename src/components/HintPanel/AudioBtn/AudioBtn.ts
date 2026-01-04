@@ -6,7 +6,7 @@ const baseAudioUrl = 'https://raw.githubusercontent.com/rolling-scopes-school/rs
 
 const AudioBtn = () => {
   const audioBtn = El.button(
-    { className: 'hint-btn hint-audio-btn' },
+    { className: 'hint-btn hint-audio-btn', title: 'Play the sentence' },
     El.span({ className: 'hint-icon hint-audio-icon' }),
   );
 

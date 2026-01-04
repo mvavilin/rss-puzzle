@@ -1,6 +1,9 @@
 import WordCard from './WordCard.ts';
 import type BaseComponent from '../../utils/dom/BaseElement.ts';
 import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
+import { hintField, LblTranslation as Lbl } from '../HintPanel/HintPanel.ts';
+import { getRndCur, getSenNum } from '../../api/levelApi.ts';
+import AudioBtn from '../HintPanel/AudioBtn/AudioBtn.ts';
 
 export const areAllWordsMoved = (sen: string, tgt: HTMLDivElement) => tgt.children.length === sen.split(' ').length;
 
@@ -50,17 +53,25 @@ export const setCardWidth = (card: BaseComponent<'div'>, cntr: HTMLDivElement, s
   cardNode.style.width = `${width}px`;
 };
 
-const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) => {
+export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) => {
   const allMoved = areAllWordsMoved(sen, tgt);
   const correct = isSenCorrect(sen, tgt);
   const btnCheckParent = btnCheck.node.parentElement;
   const btnContParent = btnCont.node.parentElement;
+  const audioBtn = hintField.node.querySelector('.hint-audio-btn');
   btnCheck.node.disabled = !allMoved;
   [...src.children, ...tgt.children].forEach((c) => c.classList.remove('correct', 'wrong'));
   if (allMoved && correct) {
     btnCont.node.disabled = false;
     if (btnCheckParent?.contains(btnCheck.node)) btnCheckParent.replaceChild(btnCont.node, btnCheck.node);
-  } else if (btnContParent?.contains(btnCont.node)) btnContParent.replaceChild(btnCheck.node, btnCont.node);
+    if (!audioBtn) hintField.node.prepend(AudioBtn().node);
+    const translation = getRndCur().words[getSenNum() - 1]?.textExampleTranslate || '';
+    Lbl.setText(translation);
+  } else if (btnContParent?.contains(btnCont.node)) {
+    btnContParent.replaceChild(btnCheck.node, btnCont.node);
+    if (audioBtn) audioBtn.remove();
+    Lbl.setText('');
+  }
 };
 
 export const attachCardClick = (sen: string, card: BaseComponent<'div'>, src: HTMLDivElement, tgt: HTMLDivElement) => {

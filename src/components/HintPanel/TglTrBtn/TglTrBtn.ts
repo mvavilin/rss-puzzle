@@ -14,8 +14,8 @@ const trHintStorage = {
   },
 };
 
-export const btnToggleTr = El.button(
-  { className: 'hint-btn hint-tr-btn' },
+export const tglTrBtn = El.button(
+  { className: 'hint-btn hint-tr-btn', title: 'Translation switch sentence' },
   El.span({ className: 'hint-icon hint-tr-icon' }),
 );
 
@@ -23,22 +23,22 @@ export function updTrHint() {
   if (trHintStorage.enabled) {
     const translation = getRndCur().words[getSenNum() - 1]?.textExampleTranslate || '';
     Lbl.setText(translation);
-    btnToggleTr.addClass('hint-btn_active');
+    tglTrBtn.addClass('hint-btn_active');
   } else {
     Lbl.setText('');
-    btnToggleTr.removeClass('hint-btn_active');
+    tglTrBtn.removeClass('hint-btn_active');
   }
 }
 
-const tglTrBtn = () => {
+const TglTrBtn = () => {
   updTrHint();
 
-  btnToggleTr.on('click', () => {
+  tglTrBtn.on('click', () => {
     trHintStorage.enabled = !trHintStorage.enabled;
     updTrHint();
   });
 
-  return btnToggleTr;
+  return tglTrBtn;
 };
 
-export default tglTrBtn;
+export default TglTrBtn;
