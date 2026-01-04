@@ -1,34 +1,3 @@
-.tgl-tr-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 5px;
-  border: 2px solid black;
-  border-radius: 10px;
-  background-color: inherit;
-}
-
-.tgl-tr-icon {
+.hint-tr-icon {
   mask-image: url('../../../../assets/translate.svg');
-}
-
-.tgl-icon {
-  display: inline-block;
-  background-color: black;
-
-  width: 25px;
-  height: 25px;
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
-}
-
-.tgl-btn_active {
-  background-color: #0d9b3c;
-}
-
-.tgl-btn_active .tgl-icon {
-  background-color: white;
 }

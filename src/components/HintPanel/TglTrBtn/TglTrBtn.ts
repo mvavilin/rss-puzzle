@@ -1,14 +1,9 @@
 import './TglTrBtn.css';
 import * as El from '../../../utils/dom/index.ts';
 import { getRndCur, getSenNum } from '../../../api/levelApi.ts';
-import { lblTranslation as lbl } from '../HintPanel.ts';
+import { LblTranslation as Lbl } from '../HintPanel.ts';
 
 const trHintKey = 'hintTranslationEnabled';
-
-export const btnToggleTr = El.button(
-  { className: 'tgl-btn tgl-tr-btn' },
-  El.span({ className: 'tgl-icon tgl-tr-icon' }),
-);
 
 const trHintStorage = {
   get enabled() {
@@ -19,14 +14,19 @@ const trHintStorage = {
   },
 };
 
+export const btnToggleTr = El.button(
+  { className: 'hint-btn hint-tr-btn' },
+  El.span({ className: 'hint-icon hint-tr-icon' }),
+);
+
 export function updTrHint() {
   if (trHintStorage.enabled) {
     const translation = getRndCur().words[getSenNum() - 1]?.textExampleTranslate || '';
-    lbl.setText(translation);
-    btnToggleTr.addClass('tgl-btn_active');
+    Lbl.setText(translation);
+    btnToggleTr.addClass('hint-btn_active');
   } else {
-    lbl.setText('');
-    btnToggleTr.removeClass('tgl-btn_active');
+    Lbl.setText('');
+    btnToggleTr.removeClass('hint-btn_active');
   }
 }
 
