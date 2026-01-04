@@ -2,7 +2,7 @@ import WordCard from './WordCard.ts';
 import type BaseComponent from '../../utils/dom/BaseElement.ts';
 import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
 import { hintField, LblTranslation as Lbl } from '../HintPanel/HintPanel.ts';
-import { getRndCur, getSenNum } from '../../api/levelApi.ts';
+import { baseImgUrl, getRndCur, getSenNum } from '../../api/levelApi.ts';
 import AudioBtn from '../HintPanel/AudioBtn/AudioBtn.ts';
 
 export const areAllWordsMoved = (sen: string, tgt: HTMLDivElement) => tgt.children.length === sen.split(' ').length;
@@ -30,24 +30,38 @@ export const animateMove = (item: HTMLDivElement, cntr: HTMLDivElement) => {
   });
 };
 
-export const createShuffledCards = (sen: string): BaseComponent<'div'>[] => {
+export const createCards = (sen: string): BaseComponent<'div'>[] => {
   const words = sen.split(' ');
-  const wordsLen = words.length;
-  return words
-    .map((word, i) => {
-      const card = WordCard(word);
-      if (i === 0) card.addClass('puzzle-first');
-      if (i === wordsLen - 1) card.addClass('puzzle-last');
-      return card;
-    })
-    .sort(() => Math.random() - 0.5);
+  return words.map((word, i) => {
+    const card = WordCard(word);
+    if (i === 0) card.addClass('puzzle-first');
+    if (i === words.length - 1) card.addClass('puzzle-last');
+    return card;
+  });
 };
 
-export const setCardWidth = (card: BaseComponent<'div'>, cntr: HTMLDivElement, sen: string) => {
-  const cardMargin = 16;
+export const setCardBg = (
+  card: BaseComponent<'div'>,
+  imgFileName: string,
+  offset: number,
+  bgWidth: number,
+  bgHeight: number,
+  cardMargin: number = 16,
+  cardHeight: number = 50,
+) => {
   const cardNode = card.node;
-  const cntrWidth = cntr.getBoundingClientRect().width;
-  const totalChars = sen.split(' ').join('').length;
+  cardNode.style.backgroundImage = `url(${baseImgUrl}/${imgFileName})`;
+  cardNode.style.backgroundSize = `${bgWidth}px ${bgHeight}px `;
+  cardNode.style.backgroundPosition = `${-offset}px ${-(cardHeight * (getSenNum() - 1))}px`;
+  cardNode.style.backgroundRepeat = 'no-repeat';
+  const cardWidth = parseFloat(cardNode.style.width);
+  card.addClass('border-none');
+  return cardWidth - cardMargin;
+};
+
+export const setCardWidth = (sen: string, card: BaseComponent<'div'>, cntrWidth: number, cardMargin: number = 16) => {
+  const cardNode = card.node;
+  const totalChars = sen.replace(/\s/g, '').length;
   let width = (cntrWidth / totalChars) * cardNode.textContent!.length;
   if (!cardNode.classList.contains('puzzle-first')) width += cardMargin;
   cardNode.style.width = `${width}px`;
@@ -83,7 +97,7 @@ export const attachCardClick = (sen: string, card: BaseComponent<'div'>, src: HT
   });
 };
 
-export const attachCntrDragAndDrop = (src: HTMLDivElement, tgt: HTMLDivElement, sen: string) => {
+export const attachCntrDnD = (src: HTMLDivElement, tgt: HTMLDivElement, sen: string) => {
   const containers = [src, tgt];
   containers.forEach((cntr) => {
     cntr.addEventListener('dragover', (e) => {
@@ -107,7 +121,7 @@ export const attachCntrDragAndDrop = (src: HTMLDivElement, tgt: HTMLDivElement, 
   });
 };
 
-export const attachDragAndDrop = (card: HTMLDivElement) => {
+export const attachCardDnD = (card: HTMLDivElement) => {
   const puzzle = card;
   puzzle.draggable = true;
   puzzle.addEventListener('dragstart', () => puzzle.classList.add('dragging'));

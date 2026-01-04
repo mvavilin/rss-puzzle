@@ -45,6 +45,10 @@
   width: 100%;
 }
 
+.border-none {
+  border: none;
+}
+
 @media (max-width: 768px) {
   .card-text {
     font-size: 12px;

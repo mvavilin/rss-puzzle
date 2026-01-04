@@ -31,8 +31,6 @@ export function updTrHint() {
 }
 
 const TglTrBtn = () => {
-  updTrHint();
-
   tglTrBtn.on('click', () => {
     trHintStorage.enabled = !trHintStorage.enabled;
     updTrHint();

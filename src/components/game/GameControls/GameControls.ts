@@ -12,8 +12,6 @@ import {
 } from '../../../api/levelApi.ts';
 import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
-import { updTrHint } from '../../HintPanel/TglTrBtn/TglTrBtn.ts';
-import { updAudioHint } from '../../HintPanel/TglAudioBtn/TglAudioBtn.ts';
 
 export const btnCheck = El.button({ className: 'btn-check', text: 'Check', disabled: true });
 export const btnCont = El.button({ className: 'btn-continue', text: 'Continue', disabled: true });
@@ -53,8 +51,6 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
       if (senNum < rnd.words.length) {
         setSenNum(senNum + 1);
         await updateGame();
-        updAudioHint();
-        updTrHint();
         return;
       }
       const rndNum = getRndNum();
@@ -63,8 +59,6 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
         setSenNum(1);
         setRndNum(rndNum + 1);
         await updateGame();
-        updAudioHint();
-        updTrHint();
         return;
       }
       const lvlNum = getLvlNum();
@@ -73,8 +67,6 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
         setRndNum(1);
         setLvlNum(lvlNum + 1);
         await updateGame();
-        updAudioHint();
-        updTrHint();
         return;
       }
       document.querySelector('.game')!.textContent = 'Round completed! Display background image or next round here.';

@@ -23,6 +23,7 @@ export interface Level {
 }
 
 const baseUrl = 'https://raw.githubusercontent.com/rolling-scopes-school/rss-puzzle-data/main/data';
+export const baseImgUrl = 'https://raw.githubusercontent.com/rolling-scopes-school/rss-puzzle-data/main/images';
 const lvlKey = 'currentLevel';
 const rndKey = 'currentRound';
 const senKey = 'currentSentence';
