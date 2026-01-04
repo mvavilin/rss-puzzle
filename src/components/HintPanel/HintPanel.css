@@ -1,0 +1,12 @@
+.hint-panel {
+  width: 100%;
+  display: flex;
+}
+
+.hint-panel-buttons {
+  width: 30%;
+}
+
+.hint-field {
+  width: 70%;
+}
