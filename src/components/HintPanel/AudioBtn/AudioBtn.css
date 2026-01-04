@@ -1,0 +1,27 @@
+.hint-audio-btn {
+}
+
+.hint-audio-icon {
+  mask-image: url('../../../../assets/volume-none.svg');
+}
+
+.audio-playback {
+  background-color: #ffb730;
+}
+
+.audio-playback .hint-audio-icon {
+  background-color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    mask-image: url('../../../../assets/volume-none.svg');
+  }
+  50% {
+    mask-image: url('../../../../assets/volume-low.svg');
+  }
+  100% {
+    mask-image: url('../../../../assets/volume-high.svg');
+  }
+}
