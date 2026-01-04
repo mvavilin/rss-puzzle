@@ -5,8 +5,33 @@
   user-select: none;
   padding: 5px;
   background-color: #357edd;
-  cursor: pointer;
+  cursor: grab;
   transition: background-color 0.2s;
+}
+
+.puzzle {
+  mask-image: url('../../../assets/puzzle-mask.svg'), url('../../../assets/puzzle-in.svg');
+  mask-composite: subtract;
+  mask-position:
+    left top,
+    right center;
+  mask-repeat: no-repeat, no-repeat;
+
+  border: 2px solid #2a65b0;
+  border-right-color: transparent;
+  margin-right: -16px;
+}
+
+.puzzle-first {
+  mask-position:
+    -16px top,
+    right center;
+}
+
+.puzzle-last {
+  mask-image: url('../../../assets/puzzle-mask.svg');
+  border-right-color: #2a65b0;
+  margin-right: 0;
 }
 
 .card:hover {

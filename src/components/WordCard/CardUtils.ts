@@ -27,16 +27,27 @@ export const animateMove = (item: HTMLDivElement, cntr: HTMLDivElement) => {
   });
 };
 
-export const createShuffledCards = (sen: string) => {
-  const words = sen.split(' ').sort(() => Math.random() - 0.5);
-  return words.map((word) => WordCard(word));
+export const createShuffledCards = (sen: string): BaseComponent<'div'>[] => {
+  const words = sen.split(' ');
+  const wordsLen = words.length;
+  return words
+    .map((word, i) => {
+      const card = WordCard(word);
+      if (i === 0) card.addClass('puzzle-first');
+      if (i === wordsLen - 1) card.addClass('puzzle-last');
+      return card;
+    })
+    .sort(() => Math.random() - 0.5);
 };
 
 export const setCardWidth = (card: BaseComponent<'div'>, cntr: HTMLDivElement, sen: string) => {
+  const cardMargin = 16;
   const cardNode = card.node;
   const cntrWidth = cntr.getBoundingClientRect().width;
   const totalChars = sen.split(' ').join('').length;
-  cardNode.style.width = `${(cntrWidth / totalChars) * cardNode.textContent!.length}px`;
+  let width = (cntrWidth / totalChars) * cardNode.textContent!.length;
+  if (!cardNode.classList.contains('puzzle-first')) width += cardMargin;
+  cardNode.style.width = `${width}px`;
 };
 
 const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) => {
@@ -79,6 +90,7 @@ export const attachCntrDragAndDrop = (src: HTMLDivElement, tgt: HTMLDivElement, 
         return e.clientX < rect.left + rect.width / 2;
       });
       if (nextPuzzle) cntr.insertBefore(puzzle, nextPuzzle);
+      else cntr.appendChild(puzzle);
       updBtns(sen, src, tgt);
     });
   });
