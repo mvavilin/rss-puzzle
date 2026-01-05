@@ -2,7 +2,7 @@ import WordCard from './WordCard.ts';
 import type BaseComponent from '../../utils/dom/BaseElement.ts';
 import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
 import { hintField, LblTranslation as Lbl } from '../HintPanel/HintPanel.ts';
-import { baseImgUrl, getRndCur, getSenNum, getSenCur } from '../../api/levelApi.ts';
+import { baseImgUrl, getRndCur, getSenNum, getSenCur } from '../../api/level.ts';
 import AudioBtn from '../HintPanel/AudioBtn/AudioBtn.ts';
 import { bgHintStorage } from '../HintPanel/TglBgBtn/TglBgBtn.ts';
 

@@ -9,7 +9,7 @@ import {
   attachCntrDnD,
 } from '../../WordCard/CardUtils.ts';
 import { attachAuto, attachCheck } from '../GameControls/GameControls.ts';
-import { getRndCur } from '../../../api/levelApi.ts';
+import { getRndCur } from '../../../api/level.ts';
 
 const GameBoard = () => {
   const board = El.div({ className: 'game-board' });

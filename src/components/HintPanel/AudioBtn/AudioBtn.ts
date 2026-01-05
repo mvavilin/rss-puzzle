@@ -1,5 +1,5 @@
 import './AudioBtn.css';
-import { getRndCur, getSenNum } from '../../../api/levelApi.ts';
+import { getRndCur, getSenNum } from '../../../api/level.ts';
 import * as El from '../../../utils/dom/index.ts';
 
 const baseAudioUrl = 'https://raw.githubusercontent.com/rolling-scopes-school/rss-puzzle-data/main/';

@@ -9,10 +9,11 @@ import {
   setRndNum,
   getLvlNum,
   setLvlNum,
-} from '../../../api/levelApi.ts';
+} from '../../../api/level.ts';
 import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
-import { updateLvlOptions, updateRndOptions } from '../../LevelRoundPanel/LevelRoundPanel.ts';
+import { updateLvlOptions, updateRndOptions } from '../../LvlRndPanel/LvlRndPanel.ts';
+import { addCompletedRnd } from '../../../api/completeRnds.ts';
 
 export const btnCheck = El.button({ className: 'btn btn-check', text: 'Check', disabled: true });
 export const btnCont = El.button({ className: 'btn btn-continue', text: 'Continue', disabled: true });
@@ -56,6 +57,8 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
       }
       const rndNum = getRndNum();
       if (rndNum < rounds) {
+        const rndId = `${String(getLvlNum())}_${String(getRndNum())}`;
+        addCompletedRnd(rndId);
         res.setText('');
         setSenNum(1);
         setRndNum(rndNum + 1);

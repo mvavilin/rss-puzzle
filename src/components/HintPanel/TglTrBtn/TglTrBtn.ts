@@ -1,6 +1,6 @@
 import './TglTrBtn.css';
 import * as El from '../../../utils/dom/index.ts';
-import { getRndCur, getSenNum } from '../../../api/levelApi.ts';
+import { getRndCur, getSenNum } from '../../../api/level.ts';
 import { LblTranslation as Lbl } from '../HintPanel.ts';
 
 export const trHintKey = 'hintTranslationEnabled';
