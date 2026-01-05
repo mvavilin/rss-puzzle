@@ -27,7 +27,7 @@ export const baseImgUrl = 'https://raw.githubusercontent.com/rolling-scopes-scho
 const lvlKey = 'currentLevel';
 const rndKey = 'currentRound';
 const senKey = 'currentSentence';
-const lvlCacheKey = 'currentLevelData';
+export const lvlCacheKey = 'currentLevelData';
 
 let lvlCache: Level | null = null;
 (() => {

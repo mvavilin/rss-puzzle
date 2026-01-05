@@ -3,7 +3,7 @@ import * as El from '../../../utils/dom/index.ts';
 import { getRndCur, getSenNum } from '../../../api/levelApi.ts';
 import { LblTranslation as Lbl } from '../HintPanel.ts';
 
-const trHintKey = 'hintTranslationEnabled';
+export const trHintKey = 'hintTranslationEnabled';
 
 const trHintStorage = {
   get enabled() {

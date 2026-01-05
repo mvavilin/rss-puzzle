@@ -48,8 +48,8 @@ export const setCardBg = (
   bgWidth: number,
   bgHeight: number,
   isOneTimeUpd: boolean = false,
-  cardMargin: number = 16,
-  cardHeight: number = 50,
+  cardMargin: number = 12,
+  cardHeight: number = 40,
 ) => {
   const cardNode = card;
   if (bgHintStorage.enabled || isOneTimeUpd) cardNode.style.backgroundImage = `url(${baseImgUrl}/${imgSrc})`;
@@ -97,10 +97,11 @@ export const updCardBg = (isOneTimeUpd: boolean = false) => {
         removeCardBg(card);
       }
     }
+    cards.shift();
   });
 };
 
-export const setCardWidth = (sen: string, card: BaseComponent<'div'>, cntrWidth: number, cardMargin: number = 16) => {
+export const setCardWidth = (sen: string, card: BaseComponent<'div'>, cntrWidth: number, cardMargin: number = 12) => {
   const cardNode = card.node;
   const totalChars = sen.replace(/\s/g, '').length;
   let width = (cntrWidth / totalChars) * cardNode.textContent!.length;

@@ -1,3 +1,8 @@
+.game-controls {
+  display: flex;
+  gap: 10px;
+}
+
 .correct {
   background: green;
 }

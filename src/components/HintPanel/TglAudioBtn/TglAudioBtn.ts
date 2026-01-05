@@ -3,7 +3,7 @@ import * as El from '../../../utils/dom/index.ts';
 import AudioBtn from '../AudioBtn/AudioBtn.ts';
 import { hintField } from '../HintPanel.ts';
 
-const audioHintKey = 'hintAudioEnabled';
+export const audioHintKey = 'hintAudioEnabled';
 
 const audioHintStorage = {
   get enabled() {
@@ -20,8 +20,8 @@ export const tglAudioBtn = El.button(
 );
 
 export function updAudioHint() {
-  const existingBtn = hintField.node.querySelector('.hint-audio-btn');
-  if (existingBtn) existingBtn.remove();
+  const existingBtn = hintField.node.querySelectorAll('.hint-audio-btn');
+  if (existingBtn) existingBtn.forEach((btn) => btn.remove());
   if (audioHintStorage.enabled) {
     hintField.node.prepend(AudioBtn().node);
     tglAudioBtn.addClass('hint-btn_active');

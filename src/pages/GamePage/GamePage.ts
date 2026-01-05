@@ -2,7 +2,7 @@ import './GamePage.css';
 import * as El from '../../utils/dom/index.ts';
 import { loadLvlCur, getRndCur, getSenCur } from '../../api/levelApi.ts';
 import type { Round } from '../../api/levelApi';
-import GameHeader from '../../components/game/GameHeader.ts';
+import GameHeader from '../../components/game/GameHeader/GameHeader.ts';
 import GameBoard from '../../components/game/GameBoard/GameBoard.ts';
 import GameControls, { attachCont } from '../../components/game/GameControls/GameControls.ts';
 import HintPanel from '../../components/HintPanel/HintPanel.ts';

@@ -13,9 +13,9 @@ import {
 import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
 
-export const btnCheck = El.button({ className: 'btn-check', text: 'Check', disabled: true });
-export const btnCont = El.button({ className: 'btn-continue', text: 'Continue', disabled: true });
-export const btnAuto = El.button({ className: 'btn-auto-complete', text: 'Auto-Complete' });
+export const btnCheck = El.button({ className: 'btn btn-check', text: 'Check', disabled: true });
+export const btnCont = El.button({ className: 'btn btn-continue', text: 'Continue', disabled: true });
+export const btnAuto = El.button({ className: 'btn btn-auto-complete', text: 'Auto-Complete' });
 
 let onCheck: () => void;
 let onCont: (() => Promise<void>) | null = null;

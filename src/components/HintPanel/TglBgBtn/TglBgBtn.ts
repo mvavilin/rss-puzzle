@@ -2,7 +2,7 @@ import './TglBgBtn.css';
 import * as El from '../../../utils/dom/index.ts';
 import { updCardBg } from '../../WordCard/CardUtils.ts';
 
-const bgHintKey = 'hintBgEnabled';
+export const bgHintKey = 'hintBgEnabled';
 
 export const bgHintStorage = {
   get enabled() {

@@ -1,6 +1,8 @@
 .game {
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 20px;
+  margin: 0 auto;
 }
