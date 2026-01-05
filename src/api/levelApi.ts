@@ -30,7 +30,7 @@ const senKey = 'currentSentence';
 export const lvlCacheKey = 'currentLevelData';
 
 let lvlCache: Level | null = null;
-(() => {
+const loadCache = () => {
   const cached = localStorage.getItem(lvlCacheKey);
   if (cached) {
     try {
@@ -39,8 +39,13 @@ let lvlCache: Level | null = null;
       throw new Error('Invalid level cache');
     }
   }
-})();
+};
+loadCache();
 
+export const getLvlCache = (): Level | null => {
+  if (lvlCache) return lvlCache;
+  return null;
+};
 export const getLvlNum = (): number => Number(localStorage.getItem(lvlKey) || 1);
 export const getRndNum = (): number => Number(localStorage.getItem(rndKey) || 1);
 export const setRndNum = (num: number) => localStorage.setItem(rndKey, String(num));

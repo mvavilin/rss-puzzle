@@ -9,12 +9,12 @@ import HintPanel from '../../components/HintPanel/HintPanel.ts';
 import { updTrHint } from '../../components/HintPanel/TglTrBtn/TglTrBtn.ts';
 import { updAudioHint } from '../../components/HintPanel/TglAudioBtn/TglAudioBtn.ts';
 import { updBgBtn } from '../../components/HintPanel/TglBgBtn/TglBgBtn.ts';
+import LevelRoundPanel from '../../components/LevelRoundPanel/LevelRoundPanel.ts';
 
 const GamePage = () => {
   const page = El.div({ className: 'page game' });
   const { header, setTitle } = GameHeader();
   const { gameBoard, resCntr, loadCards } = GameBoard();
-  page.append(header, HintPanel(), gameBoard, GameControls());
 
   const updateGameState = async () => {
     try {
@@ -30,8 +30,12 @@ const GamePage = () => {
     }
   };
   updateGameState();
-  attachCont(resCntr, updateGameState);
 
+  attachCont(resCntr, updateGameState);
+  const levelRoundPanel = LevelRoundPanel(updateGameState);
+
+  header.append(levelRoundPanel);
+  page.append(header, HintPanel(), gameBoard, GameControls());
   return page;
 };
 

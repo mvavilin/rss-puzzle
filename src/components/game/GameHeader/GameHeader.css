@@ -1,3 +1,11 @@
+.game-header {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .game-title {
   font-size: 24px;
 }

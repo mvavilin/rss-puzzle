@@ -20,7 +20,7 @@ export default class BaseElement<Tag extends keyof HTMLElementTagNameMap> implem
     if (text) this.#node.textContent = text;
     Object.entries(attrs).forEach(([key, value]) => {
       if (typeof value === 'boolean') {
-        this.#node.setAttribute(key, '');
+        if (value) this.#node.setAttribute(key, '');
       } else {
         this.#node.setAttribute(key, String(value));
       }

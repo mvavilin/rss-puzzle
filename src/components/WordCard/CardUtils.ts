@@ -90,6 +90,7 @@ export const updCardBg = (isOneTimeUpd: boolean = false) => {
   const resCntrHeight = resCntr.getBoundingClientRect().height;
   words.forEach((word) => {
     const card = cards.find((c) => c.textContent?.trim() === word);
+    const cardIndex = cards.findIndex((c) => c.textContent?.trim() === word);
     if (card instanceof HTMLDivElement) {
       if (bgHintStorage.enabled || isOneTimeUpd) {
         cardsOffset += setCardBg(card, imgSrc, cardsOffset, resCntrWidth, resCntrHeight, isOneTimeUpd);
@@ -97,7 +98,7 @@ export const updCardBg = (isOneTimeUpd: boolean = false) => {
         removeCardBg(card);
       }
     }
-    cards.shift();
+    cards.splice(cardIndex, 1);
   });
 };
 

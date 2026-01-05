@@ -40,10 +40,10 @@
 
 .card-text {
   text-shadow:
-    1px 1px 0 #000,
-    -1px 1px 0 #000,
-    1px -1px 0 #000,
-    -1px -1px 0 #000;
+    1px 1px 0 #213547,
+    -1px 1px 0 #213547,
+    1px -1px 0 #213547,
+    -1px -1px 0 #213547;
   text-align: center;
   color: white;
   font-weight: bold;

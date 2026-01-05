@@ -18,6 +18,7 @@ const GameBoard = () => {
   board.append(resCntr, srcCntr);
 
   const loadCards = (sentence: string) => {
+    srcCntr.setText('');
     const tgtCntr = El.div({ className: 'cards-target' });
     resCntr.append(tgtCntr);
 

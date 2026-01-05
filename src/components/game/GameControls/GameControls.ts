@@ -12,6 +12,7 @@ import {
 } from '../../../api/levelApi.ts';
 import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
+import { updateLvlOptions, updateRndOptions } from '../../LevelRoundPanel/LevelRoundPanel.ts';
 
 export const btnCheck = El.button({ className: 'btn btn-check', text: 'Check', disabled: true });
 export const btnCont = El.button({ className: 'btn btn-continue', text: 'Continue', disabled: true });
@@ -58,18 +59,27 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
         res.setText('');
         setSenNum(1);
         setRndNum(rndNum + 1);
+        updateRndOptions();
         await updateGame();
         return;
       }
       const lvlNum = getLvlNum();
       if (lvlNum < maxLvls) {
+        res.setText('');
         setSenNum(1);
         setRndNum(1);
         setLvlNum(lvlNum + 1);
+        updateRndOptions();
         await updateGame();
         return;
       }
-      document.querySelector('.game')!.textContent = 'Round completed! Display background image or next round here.';
+      res.setText('');
+      setSenNum(1);
+      setRndNum(1);
+      setLvlNum(1);
+      updateLvlOptions();
+      updateRndOptions();
+      await updateGame();
     } catch {
       document.querySelector('.game')!.textContent = 'Error loading data';
     }
