@@ -8,6 +8,7 @@ import GameControls, { attachCont } from '../../components/game/GameControls/Gam
 import HintPanel from '../../components/HintPanel/HintPanel.ts';
 import { updTrHint } from '../../components/HintPanel/TglTrBtn/TglTrBtn.ts';
 import { updAudioHint } from '../../components/HintPanel/TglAudioBtn/TglAudioBtn.ts';
+import { updBgBtn } from '../../components/HintPanel/TglBgBtn/TglBgBtn.ts';
 
 const GamePage = () => {
   const page = El.div({ className: 'page game' });
@@ -23,6 +24,7 @@ const GamePage = () => {
       loadCards(getSenCur());
       updAudioHint();
       updTrHint();
+      updBgBtn();
     } catch {
       page.setText('Error loading data');
     }

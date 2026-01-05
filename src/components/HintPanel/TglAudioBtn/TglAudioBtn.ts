@@ -29,8 +29,6 @@ export function updAudioHint() {
 }
 
 const TglAudioBtn = () => {
-  updAudioHint();
-
   tglAudioBtn.on('click', () => {
     audioHintStorage.enabled = !audioHintStorage.enabled;
     updAudioHint();

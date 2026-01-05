@@ -25,16 +25,14 @@ const GameBoard = () => {
     attachCheck(sentence, tgtCntr.node);
     attachAuto(sentence, tgtCntr.node, srcCntr.node);
 
-    const srcCntrWidth = resCntr.node.getBoundingClientRect().width;
-    const srcCntrHeight = resCntr.node.getBoundingClientRect().height;
+    const resCntrWidth = resCntr.node.getBoundingClientRect().width;
+    const resCntrHeight = resCntr.node.getBoundingClientRect().height;
     const cards = createCards(sentence);
     let cardsOffset = 0;
-    const imgFileName = getRndCur().levelData.cutSrc;
+    const imgSrc = getRndCur().levelData.cutSrc;
     cards.forEach((card) => {
-      setCardWidth(sentence, card, srcCntrWidth);
-
-      cardsOffset += setCardBg(card, imgFileName, cardsOffset, srcCntrWidth, srcCntrHeight);
-
+      setCardWidth(sentence, card, resCntrWidth);
+      cardsOffset += setCardBg(card.node, imgSrc, cardsOffset, resCntrWidth, resCntrHeight);
       attachCardClick(sentence, card, srcCntr.node, tgtCntr.node);
       attachCardDnD(card.node);
     });

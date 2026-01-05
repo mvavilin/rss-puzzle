@@ -3,6 +3,7 @@ import * as El from '../../utils/dom/index.ts';
 import TglTrBtn from './TglTrBtn/TglTrBtn.ts';
 import AudioBtn from './AudioBtn/AudioBtn.ts';
 import TglAudioBtn from './TglAudioBtn/TglAudioBtn.ts';
+import TglBgBtn from './TglBgBtn/TglBgBtn.ts';
 
 export const LblTranslation = El.span({ className: 'lbl-tr' });
 export const hintField = El.div({ className: 'hint-field' });
@@ -13,7 +14,7 @@ const HintPanel = () => {
 
   panel.append(hintPanelBtns, hintField);
   hintField.append(AudioBtn(), LblTranslation);
-  hintPanelBtns.append(TglTrBtn(), TglAudioBtn());
+  hintPanelBtns.append(TglTrBtn(), TglAudioBtn(), TglBgBtn());
 
   return panel;
 };

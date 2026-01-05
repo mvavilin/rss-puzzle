@@ -2,8 +2,9 @@ import WordCard from './WordCard.ts';
 import type BaseComponent from '../../utils/dom/BaseElement.ts';
 import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
 import { hintField, LblTranslation as Lbl } from '../HintPanel/HintPanel.ts';
-import { baseImgUrl, getRndCur, getSenNum } from '../../api/levelApi.ts';
+import { baseImgUrl, getRndCur, getSenNum, getSenCur } from '../../api/levelApi.ts';
 import AudioBtn from '../HintPanel/AudioBtn/AudioBtn.ts';
+import { bgHintStorage } from '../HintPanel/TglBgBtn/TglBgBtn.ts';
 
 export const areAllWordsMoved = (sen: string, tgt: HTMLDivElement) => tgt.children.length === sen.split(' ').length;
 
@@ -41,22 +42,62 @@ export const createCards = (sen: string): BaseComponent<'div'>[] => {
 };
 
 export const setCardBg = (
-  card: BaseComponent<'div'>,
-  imgFileName: string,
+  card: HTMLDivElement,
+  imgSrc: string,
   offset: number,
   bgWidth: number,
   bgHeight: number,
+  isOneTimeUpd: boolean = false,
   cardMargin: number = 16,
   cardHeight: number = 50,
 ) => {
-  const cardNode = card.node;
-  cardNode.style.backgroundImage = `url(${baseImgUrl}/${imgFileName})`;
+  const cardNode = card;
+  if (bgHintStorage.enabled || isOneTimeUpd) cardNode.style.backgroundImage = `url(${baseImgUrl}/${imgSrc})`;
   cardNode.style.backgroundSize = `${bgWidth}px ${bgHeight}px `;
   cardNode.style.backgroundPosition = `${-offset}px ${-(cardHeight * (getSenNum() - 1))}px`;
   cardNode.style.backgroundRepeat = 'no-repeat';
   const cardWidth = parseFloat(cardNode.style.width);
-  card.addClass('border-none');
+  card.classList.add('border-none');
   return cardWidth - cardMargin;
+};
+
+export const removeCardBg = (card: HTMLDivElement) => {
+  const cardNode = card;
+  cardNode.style.backgroundImage = '';
+  cardNode.style.backgroundSize = '';
+  cardNode.style.backgroundPosition = '';
+  cardNode.style.backgroundRepeat = '';
+  cardNode.classList.remove('border-none');
+};
+
+export const updCardBg = (isOneTimeUpd: boolean = false) => {
+  const imgSrc = getRndCur().levelData.cutSrc;
+  const words = getSenCur().split(' ');
+  const src = document.querySelector('.cards-source');
+  const resCntr = document.querySelector('.cards-result');
+  if (!src || !resCntr) return;
+
+  const tgts = document.querySelectorAll('.cards-target');
+  const tgt = tgts[tgts.length - 1];
+  const cards = [
+    ...(src?.children ? [...src.children].filter((c) => c instanceof HTMLDivElement) : []),
+    ...(tgt?.children ? [...tgt.children].filter((c) => c instanceof HTMLDivElement) : []),
+  ];
+  if (!cards) return;
+
+  let cardsOffset = 0;
+  const resCntrWidth = resCntr.getBoundingClientRect().width;
+  const resCntrHeight = resCntr.getBoundingClientRect().height;
+  words.forEach((word) => {
+    const card = cards.find((c) => c.textContent?.trim() === word);
+    if (card instanceof HTMLDivElement) {
+      if (bgHintStorage.enabled || isOneTimeUpd) {
+        cardsOffset += setCardBg(card, imgSrc, cardsOffset, resCntrWidth, resCntrHeight, isOneTimeUpd);
+      } else {
+        removeCardBg(card);
+      }
+    }
+  });
 };
 
 export const setCardWidth = (sen: string, card: BaseComponent<'div'>, cntrWidth: number, cardMargin: number = 16) => {
@@ -81,10 +122,12 @@ export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) =
     if (!audioBtn) hintField.node.prepend(AudioBtn().node);
     const translation = getRndCur().words[getSenNum() - 1]?.textExampleTranslate || '';
     Lbl.setText(translation);
+    updCardBg(true);
   } else if (btnContParent?.contains(btnCont.node)) {
     btnContParent.replaceChild(btnCheck.node, btnCont.node);
     if (audioBtn) audioBtn.remove();
     Lbl.setText('');
+    updCardBg(false);
   }
 };
 
