@@ -9,6 +9,8 @@ import {
   setRndNum,
   getLvlNum,
   setLvlNum,
+  baseImgUrl,
+  type Round,
 } from '../../../api/level.ts';
 import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
@@ -39,7 +41,53 @@ export const attachCheck = (sen: string, tgt: HTMLDivElement) => {
   btnCheck.on('click', onCheck);
 };
 
-export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) => {
+const showRndBg = (res: BaseEl<'div'>, rnd: Round) => {
+  res.destroyChildren();
+  const resBg = El.div({ className: 'cards-result-bg' });
+  res.append(resBg);
+  resBg.node.style.backgroundImage = `url(${baseImgUrl}/${rnd.levelData.cutSrc})`;
+  const rndInfo = El.p({
+    className: 'round-info',
+    text: `${rnd.levelData.name} — ${rnd.levelData.author}, ${rnd.levelData.year}`,
+  });
+  document.querySelector('.cards-source')?.append(rndInfo.node);
+  requestAnimationFrame(() => {
+    resBg.addClass('cards-result-bg_active');
+    rndInfo.addClass('round-info_active');
+  });
+};
+
+const nextRndLvL = async (
+  res: BaseEl<'div'>,
+  rnd: Round,
+  updateGameState: () => Promise<void>,
+  nextRnd = false,
+  nextLvl = false,
+) => {
+  if (res.node.children.length === rnd.words.length) {
+    showRndBg(res, rnd);
+    btnCont.node.disabled = false;
+    return;
+  }
+  const rndId = `${getLvlNum()}_${getRndNum()}`;
+  addCompletedRnd(rndId);
+  setSenNum(1);
+  if (nextRnd) {
+    setRndNum(getRndNum() + 1);
+  } else if (nextLvl) {
+    setRndNum(1);
+    setLvlNum(getLvlNum() + 1);
+  } else {
+    setRndNum(1);
+    setLvlNum(1);
+  }
+  res.destroyChildren();
+  updateRndOptions();
+  updateLvlOptions();
+  await updateGameState();
+};
+
+export const attachCont = (res: BaseEl<'div'>, updateGameState: () => Promise<void>) => {
   if (onCont) btnCont.off('click', onCont);
   onCont = async () => {
     btnCheck.node.disabled = true;
@@ -49,43 +97,20 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
       const lvl = await loadLvlCur();
       const rounds = lvl.roundsCount;
       const maxLvls = 6;
-      const senNum = getSenNum();
-      if (senNum < rnd.words.length) {
-        setSenNum(senNum + 1);
-        await updateGame();
+      if (getSenNum() < rnd.words.length) {
+        setSenNum(getSenNum() + 1);
+        await updateGameState();
         return;
       }
-      const rndNum = getRndNum();
-      if (rndNum < rounds) {
-        const rndId = `${String(getLvlNum())}_${String(getRndNum())}`;
-        addCompletedRnd(rndId);
-        res.setText('');
-        setSenNum(1);
-        setRndNum(rndNum + 1);
-        updateRndOptions();
-        await updateGame();
+      if (getRndNum() < rounds) {
+        nextRndLvL(res, rnd, updateGameState, true);
         return;
       }
-      const lvlNum = getLvlNum();
-      if (lvlNum < maxLvls) {
-        const rndId = `${String(getLvlNum())}_${String(getRndNum())}`;
-        addCompletedRnd(rndId);
-        res.setText('');
-        setSenNum(1);
-        setRndNum(1);
-        setLvlNum(lvlNum + 1);
-        updateLvlOptions();
-        updateRndOptions();
-        await updateGame();
+      if (getLvlNum() < maxLvls) {
+        nextRndLvL(res, rnd, updateGameState, true, true);
         return;
       }
-      res.setText('');
-      setSenNum(1);
-      setRndNum(1);
-      setLvlNum(1);
-      updateLvlOptions();
-      updateRndOptions();
-      await updateGame();
+      nextRndLvL(res, rnd, updateGameState);
     } catch {
       document.querySelector('.game')!.textContent = 'Error loading data';
     }
