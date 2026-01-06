@@ -1,6 +1,7 @@
 import LoginPage from './pages/LoginPage/LoginPage.ts';
 import StartPage from './pages/StartPage/StartPage.ts';
 import GamePage from './pages/GamePage/GamePage.ts';
+import StatsPage from './components/StatsModal/StatsModal.ts';
 import NotFound from './pages/NotFound.ts';
 import BaseElement from './utils/dom/BaseElement.ts';
 import { isLoggedIn } from './api/auth.ts';
@@ -8,10 +9,8 @@ import { isLoggedIn } from './api/auth.ts';
 export enum RoutePath {
   LOGIN = '#/login',
   START = '#/start',
-  LEVELS = '#/levels',
   GAME = '#/game',
   STATISTICS = '#/statistics',
-  ROUND_COMPLETE = '#/round-complete',
 }
 
 type Route = {
@@ -23,6 +22,7 @@ type Route = {
 export const routes: Route[] = [
   { path: RoutePath.LOGIN, component: () => LoginPage() },
   { path: RoutePath.START, component: () => StartPage(), protected: true },
+  { path: RoutePath.STATISTICS, component: () => StatsPage(), protected: true },
   { path: RoutePath.GAME, component: () => GamePage(), protected: true },
 ];
 

@@ -16,6 +16,7 @@ import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils
 import type BaseEl from '../../../utils/dom/BaseElement.ts';
 import { updateLvlOptions, updateRndOptions } from '../../LvlRndPanel/LvlRndPanel.ts';
 import { addCompletedRnd } from '../../../api/completeRnds.ts';
+import { btnRes } from '../../StatsModal/StatsModal.ts';
 
 export const btnCheck = El.button({ className: 'btn btn-check', text: 'Check', disabled: true });
 export const btnCont = El.button({ className: 'btn btn-continue', text: 'Continue', disabled: true });
@@ -24,6 +25,9 @@ export const btnAuto = El.button({ className: 'btn btn-auto-complete', text: 'Au
 let onCheck: () => void;
 let onCont: (() => Promise<void>) | null = null;
 let onAuto: (() => void) | null = null;
+const gameControls = El.div({ className: 'game-controls' }, btnAuto, btnCheck);
+
+const GameControls = () => gameControls;
 
 export const attachCheck = (sen: string, tgt: HTMLDivElement) => {
   if (onCheck) btnCheck.off('click', onCheck);
@@ -67,7 +71,11 @@ const nextRndLvL = async (
   if (res.node.children.length === rnd.words.length) {
     showRndBg(res, rnd);
     btnCont.node.disabled = false;
+    gameControls.append(btnRes);
     return;
+  }
+  if (btnRes.node.parentElement) {
+    btnRes.node.parentElement.removeChild(btnRes.node);
   }
   const rndId = `${getLvlNum()}_${getRndNum()}`;
   addCompletedRnd(rndId);
@@ -131,7 +139,5 @@ export const attachAuto = (sen: string, tgt: HTMLDivElement, src: HTMLDivElement
   };
   btnAuto.on('click', onAuto);
 };
-
-const GameControls = () => El.div({ className: 'game-controls' }, btnAuto, btnCheck);
 
 export default GameControls;

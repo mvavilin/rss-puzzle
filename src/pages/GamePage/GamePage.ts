@@ -11,6 +11,7 @@ import { updAudioHint } from '../../components/HintPanel/TglAudioBtn/TglAudioBtn
 import { updBgBtn } from '../../components/HintPanel/TglBgBtn/TglBgBtn.ts';
 import LvlRndPanel, { updateLvlOptions, updateRndOptions } from '../../components/LvlRndPanel/LvlRndPanel.ts';
 import { resumeProgress } from '../../api/completeRnds.ts';
+import { attachCheck } from '../../components/StatsModal/StatsModal.ts';
 
 const GamePage = () => {
   const page = El.div({ className: 'page game' });
@@ -36,6 +37,7 @@ const GamePage = () => {
   })();
   updateGameState();
   attachCont(resCntr, updateGameState);
+  attachCheck();
   const levelRoundPanel = LvlRndPanel(updateGameState);
   header.append(levelRoundPanel);
   page.append(header, HintPanel(), gameBoard, GameControls());
