@@ -68,10 +68,13 @@ export const attachCont = (res: BaseEl<'div'>, updateGame: () => Promise<void>) 
       }
       const lvlNum = getLvlNum();
       if (lvlNum < maxLvls) {
+        const rndId = `${String(getLvlNum())}_${String(getRndNum())}`;
+        addCompletedRnd(rndId);
         res.setText('');
         setSenNum(1);
         setRndNum(1);
         setLvlNum(lvlNum + 1);
+        updateLvlOptions();
         updateRndOptions();
         await updateGame();
         return;
