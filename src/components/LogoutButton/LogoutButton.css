@@ -1,3 +1,4 @@
 .btn-logout {
   min-width: 100px;
+  align-self: end;
 }

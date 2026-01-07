@@ -11,16 +11,18 @@ import {
   setLvlNum,
   baseImgUrl,
   type Round,
+  getSenId,
 } from '../../../api/level.ts';
 import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
-import type BaseEl from '../../../utils/dom/BaseElement.ts';
+import type BaseElement from '../../../utils/dom/BaseElement.ts';
 import { updateLvlOptions, updateRndOptions } from '../../LvlRndPanel/LvlRndPanel.ts';
 import { addCompletedRnd } from '../../../api/completeRnds.ts';
-import { btnRes } from '../../StatsModal/StatsModal.ts';
+import StatsModal from '../../StatsModal/StatsModal.ts';
+import { addUnknown, knownKey, unknownKey } from '../../../api/stats.ts';
 
-export const btnCheck = El.button({ className: 'btn btn-check', text: 'Check', disabled: true });
-export const btnCont = El.button({ className: 'btn btn-continue', text: 'Continue', disabled: true });
-export const btnAuto = El.button({ className: 'btn btn-auto-complete', text: 'Auto-Complete' });
+export const btnCheck = El.button({ className: 'btn btn-base btn-check', text: 'Check', disabled: true });
+export const btnCont = El.button({ className: 'btn btn-base btn-continue', text: 'Continue', disabled: true });
+export const btnAuto = El.button({ className: 'btn btn-base btn-auto-complete', text: 'Auto-Complete' });
 
 let onCheck: () => void;
 let onCont: (() => Promise<void>) | null = null;
@@ -45,7 +47,7 @@ export const attachCheck = (sen: string, tgt: HTMLDivElement) => {
   btnCheck.on('click', onCheck);
 };
 
-const showRndBg = (res: BaseEl<'div'>, rnd: Round) => {
+const showRndBg = (res: BaseElement<'div'>, rnd: Round) => {
   res.destroyChildren();
   const resBg = El.div({ className: 'cards-result-bg' });
   res.append(resBg);
@@ -61,22 +63,33 @@ const showRndBg = (res: BaseEl<'div'>, rnd: Round) => {
   });
 };
 
+let modal: {
+  open: () => void;
+  close: () => void;
+  elem: BaseElement<'div'>;
+};
+const btnRes = El.button({ className: 'btn btn-results', text: 'Results' });
+btnRes.node.addEventListener('click', () => {
+  modal.open();
+});
+
 const nextRndLvL = async (
-  res: BaseEl<'div'>,
+  res: BaseElement<'div'>,
   rnd: Round,
   updateGameState: () => Promise<void>,
   nextRnd = false,
   nextLvl = false,
 ) => {
+  modal = StatsModal();
   if (res.node.children.length === rnd.words.length) {
     showRndBg(res, rnd);
     btnCont.node.disabled = false;
     gameControls.append(btnRes);
+    document.body.append(modal.elem.node);
     return;
   }
-  if (btnRes.node.parentElement) {
-    btnRes.node.parentElement.removeChild(btnRes.node);
-  }
+  localStorage.removeItem(knownKey);
+  localStorage.removeItem(unknownKey);
   const rndId = `${getLvlNum()}_${getRndNum()}`;
   addCompletedRnd(rndId);
   setSenNum(1);
@@ -92,10 +105,11 @@ const nextRndLvL = async (
   res.destroyChildren();
   updateRndOptions();
   updateLvlOptions();
+  btnRes.destroy();
   await updateGameState();
 };
 
-export const attachCont = (res: BaseEl<'div'>, updateGameState: () => Promise<void>) => {
+export const attachCont = (res: BaseElement<'div'>, updateGameState: () => Promise<void>) => {
   if (onCont) btnCont.off('click', onCont);
   onCont = async () => {
     btnCheck.node.disabled = true;
@@ -115,7 +129,7 @@ export const attachCont = (res: BaseEl<'div'>, updateGameState: () => Promise<vo
         return;
       }
       if (getLvlNum() < maxLvls) {
-        nextRndLvL(res, rnd, updateGameState, true, true);
+        nextRndLvL(res, rnd, updateGameState, false, true);
         return;
       }
       nextRndLvL(res, rnd, updateGameState);
@@ -129,13 +143,15 @@ export const attachCont = (res: BaseEl<'div'>, updateGameState: () => Promise<vo
 export const attachAuto = (sen: string, tgt: HTMLDivElement, src: HTMLDivElement) => {
   if (onAuto) btnAuto.off('click', onAuto);
   onAuto = () => {
+    const senId = getSenId();
+    if (senId) addUnknown(senId);
     const words = sen.split(' ');
     words.forEach((w, i) => {
       if (tgt.children[i]?.textContent?.trim() === w) return;
       const card = [...src.children, ...tgt.children].find((c) => c.textContent?.trim() === w);
       if (card instanceof HTMLDivElement) animateMove(card, tgt);
     });
-    updBtns(sen, src, tgt);
+    updBtns(sen, src, tgt, true);
   };
   btnAuto.on('click', onAuto);
 };

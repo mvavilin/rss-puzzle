@@ -5,7 +5,7 @@ import { LblTranslation as Lbl } from '../HintPanel.ts';
 
 export const trHintKey = 'hintTranslationEnabled';
 
-const trHintStorage = {
+export const trHintStorage = {
   get enabled() {
     return localStorage.getItem(trHintKey) !== 'false';
   },

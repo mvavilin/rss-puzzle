@@ -2,6 +2,7 @@ import './LvlRndPanel.css';
 import * as El from '../../utils/dom/elements.ts';
 import { getLvlNum, getRndNum, setLvlNum, setRndNum, loadLvlCur, getLvlCache, setSenNum } from '../../api/level.ts';
 import { isRndCompleted } from '../../api/completeRnds.ts';
+import { knownKey, unknownKey } from '../../api/stats.ts';
 
 const createLvlOptions = () => {
   const lvlCount = 6;
@@ -17,7 +18,7 @@ const createLvlOptions = () => {
   });
 };
 const createRndOptions = () => {
-  const rndCount = 45;
+  const rndCount = 25;
   const roundsCount = getLvlCache()?.rounds.length || rndCount;
   return Array.from({ length: roundsCount }, (_, i) => {
     const opt = El.option({
@@ -47,6 +48,8 @@ const LvlRndPanel = (updateGameState: () => void) => {
   const levelRndPanel = El.div({ className: 'level-round-panel' });
 
   lvlSelect.on('change', async () => {
+    localStorage.removeItem(knownKey);
+    localStorage.removeItem(unknownKey);
     const resCntr = document.querySelector('.cards-result');
     if (resCntr) resCntr.textContent = '';
     const lvl = Number(lvlSelect.node.value);
@@ -58,6 +61,8 @@ const LvlRndPanel = (updateGameState: () => void) => {
     updateGameState();
   });
   rndSelect.on('change', () => {
+    localStorage.removeItem(knownKey);
+    localStorage.removeItem(unknownKey);
     const resCntr = document.querySelector('.cards-result');
     if (resCntr) resCntr.textContent = '';
     const rndId = Number(rndSelect.node.value.split('_').pop());

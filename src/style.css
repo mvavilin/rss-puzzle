@@ -56,7 +56,7 @@ p {
   border-radius: 8px;
   border: 1px solid -webkit-focus-ring-color;
   background-color: #213547;
-  padding: 0.6em 1.2em;
+  padding: 6px 8px;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
@@ -78,6 +78,19 @@ p {
     color: #747bff;
   }
   .btn {
-    background-color: #f9f9f9;
+    background-color: white;
   }
+}
+
+.btn-base {
+  background: #1e3a8a;
+  color: white;
+  opacity: 1;
+  transition: background-color 0.25s;
+  border: 1px solid transparent;
+  min-width: 100px;
+}
+
+.btn-base:hover {
+  background: #1e40af;
 }

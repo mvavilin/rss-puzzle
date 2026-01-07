@@ -2,9 +2,12 @@ import WordCard from './WordCard.ts';
 import type BaseComponent from '../../utils/dom/BaseElement.ts';
 import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
 import { hintField, LblTranslation as Lbl } from '../HintPanel/HintPanel.ts';
-import { baseImgUrl, getRndCur, getSenNum, getSenCur } from '../../api/level.ts';
+import { baseImgUrl, getRndCur, getSenNum, getSenCur, getSenId } from '../../api/level.ts';
 import AudioBtn from '../HintPanel/AudioBtn/AudioBtn.ts';
 import { bgHintStorage } from '../HintPanel/TglBgBtn/TglBgBtn.ts';
+import { addKnown } from '../../api/stats.ts';
+import { trHintStorage } from '../HintPanel/TglTrBtn/TglTrBtn.ts';
+import { audioHintStorage } from '../HintPanel/TglAudioBtn/TglAudioBtn.ts';
 
 export const areAllWordsMoved = (sen: string, tgt: HTMLDivElement) => tgt.children.length === sen.split(' ').length;
 
@@ -110,7 +113,7 @@ export const setCardWidth = (sen: string, card: BaseComponent<'div'>, cntrWidth:
   cardNode.style.width = `${width}px`;
 };
 
-export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) => {
+export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement, isAuto = false) => {
   const allMoved = areAllWordsMoved(sen, tgt);
   const correct = isSenCorrect(sen, tgt);
   const btnCheckParent = btnCheck.node.parentElement;
@@ -119,6 +122,8 @@ export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) =
   btnCheck.node.disabled = !allMoved;
   [...src.children, ...tgt.children].forEach((c) => c.classList.remove('correct', 'wrong'));
   if (allMoved && correct) {
+    const senId = getSenId();
+    if (senId && !isAuto) addKnown(senId);
     btnCont.node.disabled = false;
     if (btnCheckParent?.contains(btnCheck.node)) btnCheckParent.replaceChild(btnCont.node, btnCheck.node);
     if (!audioBtn) hintField.node.prepend(AudioBtn().node);
@@ -127,8 +132,8 @@ export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement) =
     updCardBg(true);
   } else if (btnContParent?.contains(btnCont.node)) {
     btnContParent.replaceChild(btnCheck.node, btnCont.node);
-    if (audioBtn) audioBtn.remove();
-    Lbl.setText('');
+    if (audioBtn && !audioHintStorage.enabled) audioBtn.remove();
+    if (!trHintStorage.enabled) Lbl.setText('');
     updCardBg(false);
   }
 };

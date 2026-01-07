@@ -5,7 +5,7 @@ import { hintField } from '../HintPanel.ts';
 
 export const audioHintKey = 'hintAudioEnabled';
 
-const audioHintStorage = {
+export const audioHintStorage = {
   get enabled() {
     return localStorage.getItem(audioHintKey) !== 'false';
   },
