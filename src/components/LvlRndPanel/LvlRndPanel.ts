@@ -67,6 +67,7 @@ const LvlRndPanel = (updateGameState: () => void) => {
     if (resCntr) resCntr.textContent = '';
     const rndId = Number(rndSelect.node.value.split('_').pop());
     setRndNum(rndId);
+    setSenNum(1);
     updateGameState();
   });
 

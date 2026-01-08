@@ -13,7 +13,7 @@ import {
   type Round,
   getSenId,
 } from '../../../api/level.ts';
-import { animateMove, areAllWordsMoved, updBtns } from '../../WordCard/CardUtils.ts';
+import { animateMove, areAllWordsMoved, updBtns, lockLastTarget } from '../../WordCard/CardUtils.ts';
 import type BaseElement from '../../../utils/dom/BaseElement.ts';
 import { updateLvlOptions, updateRndOptions } from '../../LvlRndPanel/LvlRndPanel.ts';
 import { addCompletedRnd } from '../../../api/completeRnds.ts';
@@ -114,6 +114,7 @@ export const attachCont = (res: BaseElement<'div'>, updateGameState: () => Promi
   onCont = async () => {
     btnCheck.node.disabled = true;
     btnCont.node.disabled = true;
+    lockLastTarget(res);
     try {
       const rnd = getRndCur();
       const lvl = await loadLvlCur();

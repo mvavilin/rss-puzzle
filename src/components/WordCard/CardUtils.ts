@@ -1,5 +1,5 @@
 import WordCard from './WordCard.ts';
-import type BaseComponent from '../../utils/dom/BaseElement.ts';
+import type BaseElement from '../../utils/dom/BaseElement.ts';
 import { btnCheck, btnCont } from '../game/GameControls/GameControls.ts';
 import { hintField, LblTranslation as Lbl } from '../HintPanel/HintPanel.ts';
 import { baseImgUrl, getRndCur, getSenNum, getSenCur, getSenId } from '../../api/level.ts';
@@ -34,7 +34,7 @@ export const animateMove = (item: HTMLDivElement, cntr: HTMLDivElement) => {
   });
 };
 
-export const createCards = (sen: string): BaseComponent<'div'>[] => {
+export const createCards = (sen: string): BaseElement<'div'>[] => {
   const words = sen.split(' ');
   return words.map((word, i) => {
     const card = WordCard(word);
@@ -105,7 +105,7 @@ export const updCardBg = (isOneTimeUpd: boolean = false) => {
   });
 };
 
-export const setCardWidth = (sen: string, card: BaseComponent<'div'>, cntrWidth: number, cardMargin: number = 12) => {
+export const setCardWidth = (sen: string, card: BaseElement<'div'>, cntrWidth: number, cardMargin: number = 12) => {
   const cardNode = card.node;
   const totalChars = sen.replace(/\s/g, '').length;
   let width = (cntrWidth / totalChars) * cardNode.textContent!.length;
@@ -138,13 +138,32 @@ export const updBtns = (sen: string, src: HTMLDivElement, tgt: HTMLDivElement, i
   }
 };
 
-export const attachCardClick = (sen: string, card: BaseComponent<'div'>, src: HTMLDivElement, tgt: HTMLDivElement) => {
+export const lockLastTarget = (res: BaseElement<'div'>) => {
+  const targets = res.node.querySelectorAll('.cards-target');
+  const lastTgt = targets[targets.length - 1];
+  if (!lastTgt) return;
+  const cards = lastTgt.querySelectorAll<HTMLDivElement>('.card');
+  cards.forEach((card) => {
+    const puzzle = card;
+    puzzle.draggable = false;
+    puzzle.classList.remove('dragging');
+    puzzle.style.pointerEvents = 'none';
+  });
+};
+
+export const attachCardClick = (sen: string, card: BaseElement<'div'>, src: HTMLDivElement, tgt: HTMLDivElement) => {
   card.on('click', () => {
     const parent = card.node.parentElement;
     if (parent === src) animateMove(card.node, tgt);
     else if (parent === tgt) animateMove(card.node, src);
     updBtns(sen, src, tgt);
   });
+};
+
+const isLastTarget = (cntr: HTMLElement) => {
+  if (!cntr.classList.contains('cards-target')) return true;
+  const targets = document.querySelectorAll('.cards-target');
+  return targets[targets.length - 1] === cntr;
 };
 
 export const attachCntrDnD = (src: HTMLDivElement, tgt: HTMLDivElement, sen: string) => {
@@ -156,6 +175,7 @@ export const attachCntrDnD = (src: HTMLDivElement, tgt: HTMLDivElement, sen: str
     });
     cntr.addEventListener('dragleave', () => cntr.classList.remove('drop-hover'));
     cntr.addEventListener('drop', (e) => {
+      if (!isLastTarget(cntr)) return;
       e.preventDefault();
       cntr.classList.remove('drop-hover');
       const puzzle = document.querySelector('.dragging');

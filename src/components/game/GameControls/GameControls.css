@@ -10,3 +10,19 @@
 .wrong {
   background: crimson;
 }
+
+.correct .card-text {
+  color: rgb(163, 255, 163);
+}
+
+.wrong .card-text {
+  color: rgb(255, 174, 190);
+}
+
+.btn-check:disabled {
+  background-color: #7c7c7c;
+}
+
+.btn-continue:disabled {
+  background-color: #7c7c7c;
+}
